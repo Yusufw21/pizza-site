@@ -1,0 +1,13 @@
+@use "styles/mixins";
+@use "styles/header";
+@use "styles/variables";
+@use "styles/body1";
+@use "styles/body2";
+@use "styles/body3";
+@use "styles/body4";
+@use "styles/body5";
+@use "styles/footer";
+body {
+  margin: 0;
+  background-color: #000;
+}

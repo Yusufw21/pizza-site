@@ -1,0 +1,268 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+.body4 {
+  width: 100%;
+  margin-bottom: 55px;
+
+  &__shield {
+    overflow: hidden;
+    width: 100%;
+    max-width: 1252px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 0;
+    touch-action: manipulation;
+    pointer-events: none;
+    padding-bottom: 10px;
+  }
+
+  /* Лента: длина по контенту, анимация, не перекрывает клики */
+  &__case {
+    width: max-content; /* не растягивает shield, едет сама по себе */
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    will-change: transform;
+    animation: scrollX 14s linear infinite;
+    pointer-events: none; /* движущаяся плёнка не мешает бургеру */
+  }
+
+  /* Внутренняя колонка одной «копии» */
+  &__wrapper {
+    width: 100%;
+    max-width: 1252px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+    row-gap: 15px;
+    position: relative;
+
+    &__img1 {
+      position: absolute;
+      top: 20%;
+      left: -5%;
+      width: 218px;
+      height: 218px;
+      z-index: 2;
+    }
+
+    &__img2 {
+      position: absolute;
+      bottom: -5%;
+      left: -5%;
+      width: 200px;
+      height: 200px;
+      z-index: 2;
+    }
+
+    &__img3 {
+      position: absolute;
+      bottom: 32%;
+      right: -5%;
+      width: 257px;
+      height: 278px;
+      z-index: 2;
+    }
+  }
+
+  /* ========== TOP ========== */
+  &__top {
+    width: 1252px;
+    height: 265px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+
+    &__block {
+      flex: 0 1 367px;
+      min-width: 0;
+      height: 265px;
+      border-radius: $global-radius;
+      background-position: center;
+      background-size: cover;
+      position: relative;
+      overflow: hidden;
+    }
+
+    &__block1 {
+      background-image: url("/body4/banner1.png");
+    }
+    &__block2 {
+      background-image: url("/body4/banner2.png");
+    }
+
+    &__infoblock {
+      flex: 0 1 420px;
+      min-width: 0;
+      height: 265px;
+      border-radius: $global-radius;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      justify-content: flex-end;
+      align-items: flex-end;
+      padding-left: 24px;
+
+      &-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: end;
+        margin-top: auto;
+        padding: 25px;
+
+        &__text1 {
+          font-family: $font-family-sans;
+          font-weight: map-get($weights, extrabold);
+          font-size: 69px;
+          color: $important-color;
+          margin: 0;
+        }
+        &__text2 {
+          font-family: $font-family-sans;
+          font-weight: map-get($weights, regular);
+          font-size: 20px;
+          color: $important-color;
+          margin: 0;
+          text-align: end;
+        }
+      }
+    }
+  }
+
+  /* ========== MIDDLE ========== */
+  &__middle {
+    width: 1252px;
+    height: 265px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+
+    &__block {
+      width: 614px;
+      height: 260px;
+      border-radius: $global-radius;
+      background-position: center;
+      background-size: cover;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+    }
+
+    &__block-1 {
+      background-image: url("/body4/banner3.png");
+    }
+    &__block-2 {
+      background-image: url("/body4/banner4.png");
+    }
+  }
+
+  /* ========== BOTTOM ========== */
+  &__bottom {
+    width: 1252px;
+    height: 265px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+
+    &__block {
+      width: 367px;
+      height: 260px;
+      border-radius: $global-radius;
+      background-position: center;
+      background-size: cover;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+    }
+
+    &__block1 {
+      background-image: url("/body4/banner5.png");
+    }
+    &__block2 {
+      background-image: url("/body4/banner6.png");
+    }
+    &__block3 {
+      background-image: url("/body4/banner7.png");
+    }
+  }
+
+  /* Единый inner */
+  &__block-inner {
+    position: absolute;
+    left: 25px;
+    right: 25px;
+    bottom: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    margin: 0;
+    transform: none;
+    pointer-events: auto; /* интерактив внутри кликается */
+  }
+
+  &__middle .body4__block-inner {
+    bottom: 32px;
+  }
+  &__bottom .body4__block-inner {
+    bottom: 32px;
+  }
+
+  &__block-inner1,
+  &__block-inner3 {
+    transform: none !important;
+    height: auto !important;
+  }
+
+  .body4__block-inner__text {
+    font-family: $font-family-sans;
+    font-weight: map-get($weights, medium);
+    font-size: 25px;
+    color: $important-color;
+    margin: 0;
+  }
+
+  .body4__block-inner__button {
+    @include reset-button;
+    width: 200px;
+    height: 33px;
+    border-radius: $global-radius;
+    background-image: $uni-back-linear;
+    color: $important-color;
+    font-family: $font-family-sans;
+    font-weight: map-get($weights, medium);
+    font-size: 15px;
+
+    &:hover {
+      filter: brightness(1.1);
+    }
+    @media (max-width: 1060px) {
+      &:hover {
+        filter: none;
+      }
+    }
+  }
+
+  /* На узких — shield не должен держать 1252px */
+  @media (max-width: 1251px) {
+    &__shield {
+      max-width: 100%;
+    }
+  }
+}
+
+/* Ключевые кадры: едем ровно на половину ленты (2 копии => -50%) */
+@keyframes scrollX {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-1272px);
+  }
+}

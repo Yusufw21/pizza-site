@@ -1,0 +1,232 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+.body3 {
+  width: 100%;
+  margin-bottom: 50px;
+
+  &__wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 1252px;
+    margin: 0 auto;
+  }
+
+  &__top {
+    width: calc(100% - 40px);
+    max-width: 1252px;
+    border-radius: $global-radius;
+    height: 278px;
+    background-image: url("/body3/banner.png");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 20px 50px 20px;
+
+    &__text {
+      font-family: $font-family-sans;
+      font-size: 43px;
+      font-weight: map-get($weights, medium);
+      color: $important-color;
+      text-align: center;
+    }
+  }
+
+  &__bottom {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 1252px;
+    margin: 0 auto;
+    gap: 85px;
+    padding: 0 20px;
+    flex-wrap: wrap;
+    box-sizing: border-box;
+  }
+
+  /* ==== КАРТОЧКА ==== */
+  &__card {
+    height: max-content;
+    min-width: 0;
+    flex: 1 1 200px;
+    max-width: 225px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    &__img {
+      width: 165px;
+      transform: translateX(-7px);
+    }
+
+    &__name {
+      font-family: $font-family-sans;
+      font-size: 1.563rem;
+      color: $important-color;
+      margin: 12px 0;
+      font-weight: map-get($weights, medium);
+      transform: translateX(-7px);
+    }
+
+    &__descr {
+      font-family: $font-family-sans;
+      color: $base-color;
+      font-size: 0.875rem;
+      font-weight: map-get($weights, regular);
+      text-align: center;
+    }
+
+    /* ==== Размеры ==== */
+    &__sizes {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 190px;
+      transform: translateX(-10px);
+    }
+
+    /* базовое (НЕ активное) состояние */
+    &__size {
+      @include reset-button;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid $base-color;
+      margin-bottom: 20px;
+      border-radius: 50%;
+      font-family: $font-family-sans;
+      font-weight: map-get($weights, regular);
+      font-size: 0.875rem;
+      background: transparent;
+      color: $base-color;
+    }
+
+    /* активное состояние — модификатор */
+    &__size--active {
+      background-image: $uni-back-linear;
+      color: $important-color;
+    }
+
+    /* ==== Кнопка ингредиентов ==== */
+    &__ingredients {
+      @include reset-button;
+      width: 190px;
+      height: 40px;
+      border-radius: $global-radius;
+      border: 1px solid #ffa228;
+      background-image: $uni-back-linear;
+      background-clip: text;
+      font-family: $font-family-sans;
+      font-size: 16px;
+      font-weight: map-get($weights, regular);
+      color: transparent;
+      transform: translateX(-10px);
+      margin-bottom: 13px;
+
+      &:hover {
+        background-clip: inherit;
+        color: $important-color;
+      }
+
+      @media (max-width: 1060px) {
+        &:hover {
+          background-clip: text;
+          color: transparent;
+        }
+      }
+    }
+
+    /* ==== Цена + счётчик ==== */
+    &__cost {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      width: 180px;
+      justify-content: space-between;
+      transform: translateX(-10px);
+      margin-bottom: 15px;
+
+      .body3__card__price {
+        font-family: $font-family-sans;
+        font-size: 25px;
+        font-weight: map-get($weights, medium);
+        color: $important-color;
+
+        &-sup {
+          font-family: $font-family-sans;
+          font-size: 16px;
+          font-weight: map-get($weights, bold);
+          color: $important-color;
+        }
+      }
+
+      .body3__card__counter {
+        width: 65px;
+        height: inherit;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        &-btn {
+          @include reset-button;
+          width: 20px;
+          height: 20px;
+          border-radius: 50%;
+          color: $base-color;
+          border: 1px solid $base-color;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 17px;
+
+          &:active {
+            background-image: $uni-back-linear;
+            color: $important-color;
+          }
+        }
+
+        &-num {
+          color: $base-color;
+          font-family: $font-family-sans;
+          font-size: 22px;
+          font-weight: map-get($weights, regular);
+        }
+      }
+    }
+
+    /* ==== Кнопка заказа ==== */
+    &__order {
+      @include reset-button;
+      width: 190px;
+      height: 45px;
+      border-radius: $global-radius;
+      background-image: $uni-back-linear;
+      color: $important-color;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: $font-family-sans;
+      font-weight: map-get($weights, medium);
+      font-size: 17px;
+      transform: translateX(-10px);
+
+      &:hover {
+        filter: brightness(1.1);
+      }
+
+      @media (max-width: 1060px) {
+        &:hover {
+          filter: none;
+        }
+      }
+    }
+  }
+}

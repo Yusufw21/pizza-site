@@ -1,0 +1,207 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 436px;
+
+  &__wrapper {
+    width: 100%;
+    max-width: 1252px;
+    height: 303px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+
+  &__top {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+    grid-auto-rows: auto;
+    width: 100%;
+    max-width: 1252px;
+    margin: 0 auto;
+    row-gap: 10px;
+
+    &__block1 {
+      &--logo {
+        font-family: $font-family-sans;
+        font-size: 30px;
+        font-weight: map-get($weights, extrabold);
+        background-clip: text;
+        -webkit-background-clip: text;
+        background-image: $uni-back-linear;
+        color: transparent;
+        margin-right: 20px;
+      }
+    }
+    &__block2 {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      row-gap: 6px;
+      margin-right: 20px;
+
+      &__text1 {
+        font-family: $font-family-sans;
+        font-weight: map-get($weights, regular);
+        color: $important-color !important;
+        font-size: 17px;
+      }
+
+      &__text {
+        font-family: $font-family-sans;
+        font-weight: map-get($weights, regular);
+        color: $base-color;
+        font-size: 17px;
+        cursor: pointer;
+
+        &:hover {
+          text-shadow: 0 0 10px silver;
+        }
+
+        @media (max-width: 1060px) {
+          &:hover {
+            text-shadow: none;
+          }
+        }
+      }
+    }
+
+    &__block3 {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      row-gap: 6px;
+
+      &__text1 {
+        font-family: $font-family-sans;
+        font-weight: map-get($weights, regular);
+        color: $important-color !important;
+        font-size: 17px;
+      }
+
+      &__text {
+        font-family: $font-family-sans;
+        font-weight: map-get($weights, regular);
+        color: $base-color;
+        font-size: 17px;
+        cursor: pointer;
+
+        &:hover {
+          text-shadow: 0 0 10px silver;
+        }
+
+        @media (max-width: 1060px) {
+          &:hover {
+            text-shadow: none;
+          }
+        }
+      }
+    }
+
+    &__block4 {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      row-gap: 6px;
+
+      &__text1 {
+        font-family: $font-family-sans;
+        font-weight: map-get($weights, regular);
+        color: $important-color !important;
+        font-size: 17px;
+      }
+
+      &__text {
+        font-family: $font-family-sans;
+        font-weight: map-get($weights, regular);
+        color: $base-color;
+        font-size: 17px;
+        cursor: pointer;
+
+        &:hover {
+          text-shadow: 0 0 10px silver;
+        }
+
+        @media (max-width: 1060px) {
+          &:hover {
+            text-shadow: none;
+          }
+        }
+      }
+    }
+
+    &__block5 {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      row-gap: 6px;
+
+      &__text1 {
+        font-family: $font-family-sans;
+        font-weight: map-get($weights, regular);
+        color: $important-color !important;
+        font-size: 17px;
+      }
+
+      &__text {
+        font-family: $font-family-sans;
+        font-weight: map-get($weights, regular);
+        color: $base-color;
+        font-size: 17px;
+        cursor: pointer;
+
+        &:hover {
+          text-shadow: 0 0 10px silver;
+        }
+
+        @media (max-width: 1060px) {
+          &:hover {
+            text-shadow: none;
+          }
+        }
+      }
+    }
+  }
+
+  &__bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 1252px;
+    margin: 0 auto;
+
+    &__number {
+      font-family: $font-family-sans;
+      font-size: 20px;
+      font-weight: map-get($weights, regular);
+      background-clip: text;
+      -webkit-background-clip: text;
+      background-image: $uni-back-linear;
+      color: transparent;
+    }
+
+    &__social-medias {
+      width: 104px;
+      height: 31px;
+    }
+  }
+}
+
+@media (max-width: 980px) {
+  .footer__top {
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+  }
+}
+
+@media (max-width: 800px) {
+  .footer__top {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}

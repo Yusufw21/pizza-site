@@ -1,0 +1,22 @@
+/* Variable Montserrat (поддерживает всю шкалу 100..900) */
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
+
+/* Семейство (строкой) */
+$font-family-sans: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto,
+  "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+
+$weights: (
+  thin: 100,
+  light: 300,
+  regular: 400,
+  medium: 500,
+  semibold: 600,
+  bold: 700,
+  extrabold: 800,
+  black: 900,
+);
+
+$uni-back-linear: linear-gradient(to right, #ffa228, #ff6432);
+$base-color: #a3a3a3;
+$important-color: #fff;
+$global-radius: 25px;

@@ -1,0 +1,261 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+.body1 {
+  width: 100%;
+  overflow-x: clip; // страховка от горизонтального скролла
+
+  &__wrapper {
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap; // ✅ разрешаем перенос колонок
+    gap: 24px;
+    width: 100%;
+    max-width: 1252px; // одного max-width достаточно
+    margin: 0 auto;
+    box-sizing: border-box;
+  }
+
+  &__left {
+    flex: 1 1 28rem; // ✅ гибкая колонка (grow=1, shrink=1, basis=28rem)
+    min-width: 0; // ✅ разрешаем реально сжиматься
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; // baseline может вести себя странно
+    padding: 30px;
+    box-sizing: border-box;
+    width: auto; // на всякий случай убираем возможные fixed-ширины
+    max-width: none;
+    position: relative;
+  }
+
+  &__text1 {
+    font-family: $font-family-sans;
+    font-weight: map-get($weights, extrabold);
+    color: $important-color;
+    font-size: 4.313em;
+    text-wrap: nowrap;
+
+    &__arrow {
+      position: absolute;
+      width: 120px;
+      transform: translateX(-140px);
+      top: 110px;
+    }
+
+    &-img {
+      width: 50px;
+      height: auto;
+      max-width: 100%;
+    }
+  }
+
+  &__text2 {
+    font-family: $font-family-sans;
+    font-weight: map-get($weights, regular);
+    font-size: 1.188em;
+    color: $base-color;
+
+    &-text {
+      color: white;
+    }
+  }
+
+  &__toggle {
+    width: 23.75em;
+    height: 3.75em;
+    border-radius: 27px;
+    border: 2px solid #ff6432;
+    display: flex;
+    align-items: center;
+    margin-top: 40px;
+    position: relative;
+
+    &__arrow {
+      position: absolute;
+      width: 140px;
+      top: 25px;
+      transform: translateX(440px);
+    }
+
+    &-left {
+      width: 55%;
+      height: inherit;
+      border-radius: $global-radius;
+
+      color: white;
+      font-family: $font-family-sans;
+      font-weight: map-get($weights, medium);
+      font-size: 1.375em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: filter 0.2s ease-in-out;
+
+      &__b1_switch_on {
+        background-image: $uni-back-linear;
+      }
+
+      &:hover {
+        filter: brightness(1.2);
+        cursor: pointer;
+      }
+    }
+
+    &-right {
+      font-family: $font-family-sans;
+      font-size: 1.125em;
+      font-weight: map-get($weights, medium);
+      background-image: $uni-back-linear;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 45%;
+      transition: filter 0.2s ease-in-out;
+
+      &__b1_switch_on {
+        -webkit-background-clip: border-box;
+        -webkit-text-fill-color: initial;
+        color: white;
+        background-image: $uni-back-linear;
+        border-radius: $global-radius;
+        height: inherit;
+      }
+
+      &:hover {
+        filter: brightness(1.2);
+        cursor: pointer;
+      }
+    }
+  }
+
+  &__right {
+    flex: 1 1 28rem;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 110px 0 0 90px;
+    box-sizing: border-box;
+    width: auto;
+    max-width: none;
+    height: 42.5em;
+    &__wrapper {
+      width: 20em;
+      position: relative;
+      height: 42.5em;
+    }
+  }
+
+  &__banner {
+    height: 42.5em;
+    border-radius: 15px;
+    display: block;
+  }
+
+  &__iframe {
+    border-radius: 30px;
+    transform: none; // ❗ убрали translateX(-113px), он выталкивал макет
+    scale: 1;
+    max-width: 100%;
+    width: 100%;
+    display: block;
+  }
+
+  &__friez {
+    position: absolute;
+    bottom: -80px;
+    left: -120px;
+    width: min(20.125em, 90%); // не выходим за края колонки
+    height: auto;
+  }
+
+  // --- Респонсив ---
+  @media (max-width: 1060px) {
+    &__wrapper {
+      justify-content: center;
+    }
+
+    &__left,
+    &__right {
+      flex: 1 1 100%; // ✅ колонки в столбец
+      padding: 20px;
+    }
+
+    &__left {
+      order: 2;
+    }
+
+    &__right {
+      order: 1;
+      justify-content: start;
+      padding-left: 60px;
+    }
+
+    &__banner {
+      max-width: 28rem; // аккуратная ширина на планшетах
+      margin: 0 auto;
+    }
+
+    &__iframe {
+      width: 60%;
+      transform: none;
+      scale: 1;
+    }
+
+    &__friez {
+      margin: 16px auto 0;
+      display: block;
+      width: min(20rem, 100%);
+    }
+  }
+
+  @media (max-width: 620px) {
+    &__text1 {
+      font-size: clamp(2rem, 6vw, 3rem);
+    } // мягкая типографика на мобиле
+    &__toggle {
+      width: 100%;
+      height: 3.25em;
+    }
+
+    &__iframe {
+      width: 100%;
+    }
+
+    .body1__text1__arrow {
+      position: absolute;
+      width: 120px;
+      transform: translateX(-90px);
+      top: 60px;
+    }
+
+    .body1__toggle__arrow {
+      top: -40px;
+      transform: translateX(80px);
+      z-index: 1;
+    }
+
+    .body1__toggle-left {
+      z-index: 2;
+    }
+  }
+
+  @media (max-width: 450px) {
+    &__right {
+      justify-content: right;
+      height: max-content;
+      &__wrapper {
+        height: max-content;
+      }
+    }
+
+    &__banner {
+      height: 29em;
+    }
+  }
+}

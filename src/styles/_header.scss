@@ -1,0 +1,260 @@
+@use "variables" as *;
+@use "mixins" as *;
+.website {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  background-color: #000;
+
+  &__header {
+    height: 16vh;
+    width: 100%;
+    display: flex;
+    align-content: center;
+    position: relative;
+    z-index: 2;
+
+    &__menu-sidebar {
+      position: fixed;
+      top: 0;
+      height: 100vh;
+      width: 100vw;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      left: 0;
+      right: 0;
+      padding: 0;
+      overflow: hidden;
+      z-index: 9999;
+
+      /* Начальное скрытое состояние */
+      visibility: hidden;
+      transform: translateX(-100%);
+      opacity: 0;
+      pointer-events: none;
+
+      /* ВАЖНО: никаких transition по умолчанию! */
+
+      &__exit {
+        @include reset-button;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.08);
+        color: #fff;
+        font-size: 1.2rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        position: absolute;
+        top: 20px;
+        right: 20px;
+
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+        transition: background 0.2s ease, transform 0.15s ease,
+          box-shadow 0.2s ease;
+
+        &:active {
+          transform: scale(0.92);
+          box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+        }
+      }
+
+      &__list {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: auto;
+        padding: 0;
+        gap: 30px;
+
+        &__log-in {
+          @include reset-button;
+          width: 100%;
+          max-width: 163px;
+          min-width: 123px;
+          height: 40px;
+          border-radius: $global-radius;
+          background-image: $uni-back-linear;
+          font-family: $font-family-sans;
+          font-weight: map-get($weights, medium);
+          font-size: 1.1em;
+          color: #fff;
+        }
+
+        &__item {
+          color: white;
+          -webkit-text-stroke: 2px green;
+          font-family: $font-family-sans;
+          font-size: 4em;
+          list-style: none;
+        }
+      }
+    }
+
+    /* Класс для включения анимаций после загрузки страницы */
+    &__menu-sidebar.transitions-enabled {
+      transition: all 0.5s ease-in-out;
+    }
+
+    /* Активное состояние */
+    .burger_open {
+      visibility: visible;
+      opacity: 1;
+      transform: translateX(0);
+      pointer-events: auto;
+    }
+
+    &-wrapper {
+      width: clamp(300px, 100%, 1252px);
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  &__logo {
+    width: 100%;
+    max-width: 150px;
+    height: 30px;
+  }
+
+  &__menublock {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-width: 360px;
+    max-width: 460px;
+    &__item {
+      list-style: none;
+      font-family: $font-family-sans;
+      font-weight: map-get($weights, regular);
+      font-size: 1.1em;
+      color: $base-color;
+      transition: text-shadow 0.3s ease-in-out,
+        background-position 0.3s ease-in-out;
+
+      background-image: $uni-back-linear;
+      background-size: cover;
+      background-position: center;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 0 $base-color;
+      position: relative;
+      &:hover {
+        text-shadow: 0 0 0 transparent;
+        background-position: 60% center;
+        cursor: pointer;
+
+        &::after {
+          content: "";
+          position: absolute;
+          width: 6px;
+          height: 6px;
+          border-radius: $global-radius;
+          background-image: $uni-back-linear;
+          bottom: -10px;
+          left: 50%;
+        }
+      }
+    }
+  }
+
+  &__auth {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-width: 183px;
+    max-width: 223px;
+    flex-direction: row;
+
+    &__log-in {
+      @include reset-button;
+      width: 100%;
+      max-width: 163px;
+      min-width: 123px;
+      height: 40px;
+      border-radius: $global-radius;
+      background-image: $uni-back-linear;
+      font-family: $font-family-sans;
+      font-weight: map-get($weights, medium);
+      font-size: 1.1em;
+      color: #fff;
+    }
+
+    &__auth-bag {
+      @include reset-button;
+      width: 40px;
+      background-image: $uni-back-linear;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+
+      &__img {
+        width: 24px;
+      }
+    }
+
+    &__burger {
+      width: 40px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      @include reset-button;
+
+      &-img {
+        width: 40px;
+      }
+    }
+  }
+
+  @media (max-width: 1060px) {
+    &__auth {
+      flex-direction: row-reverse !important;
+      width: 100%;
+      min-width: 100px;
+      max-width: 120px;
+    }
+
+    .website__header-wrapper {
+      padding: 0 70px !important;
+    }
+
+    .website__menublock__item:hover {
+      text-shadow: inherit;
+      background-position: inherit;
+      cursor: inherit;
+    }
+  }
+
+  @media (max-width: 560px) {
+    &__auth {
+      flex-direction: row-reverse !important;
+      width: 100%;
+      min-width: 80px;
+      max-width: 100px;
+    }
+
+    .website__header-wrapper {
+      padding: 0 10px !important;
+    }
+  }
+}
